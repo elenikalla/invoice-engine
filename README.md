@@ -1,72 +1,113 @@
-# invoice-engine
+Invoice Engine (alfaveto)
+A modern, full-stack Invoice Management and Transmission System built to integrate seamlessly with the Greek AADE myDATA electronic invoicing platform.
 
-This project uses Quarkus, the Supersonic Subatomic Java Framework.
+The application features a secure Quarkus backend implementing multi-tenancy tenant isolation, JWT-based authentication, and a reactive REST client, paired with a React frontend dashboard.
 
-If you want to learn more about Quarkus, please visit its website: <https://quarkus.io/>.
+🛠️ Tech Stack
+Backend
+Framework: Quarkus 3.38.2 (JVM mode)
 
-## Running the application in dev mode
+Language: Java 21
 
-You can run your application in dev mode that enables live coding using:
+Database & Persistence: PostgreSQL 18, Hibernate ORM with Panache
 
-```shell script
+Database Migrations: Flyway
+
+Security: SmallRye JWT (JSON Web Tokens)
+
+Integration: Quarkus REST Client (Reactive) for AADE myDATA API communication
+
+Frontend
+Framework: React (Vite)
+
+Styling / UI: Modern component structure with React Router and Axios for API communication
+
+🚀 Key Features
+JWT Authentication & Role-Based Access: Secure login flow issuing tokens embedded with custom tenant claims (shop_id).
+
+Multi-Tenancy Architecture: Data isolation per shop ID to support multiple merchants or stores.
+
+AADE myDATA Integration: Automated transmission, cancellation, and retrieval of electronic invoices with built-in QR code generation.
+
+Resilient Architecture Pattern: Designed for local caching and synchronization to bypass strict third-party rate limits (429 Too Many Requests).
+
+⚙️ Getting Started / Local Development
+Prerequisites
+Java 21+ installed
+
+Docker / Podman (for running local PostgreSQL and test containers)
+
+Node.js & npm (for the frontend)
+
+1. Clone the Repository & Start Infrastructure
+   Ensure your local container runtime (Docker or Podman) is running, then spin up your database or let Quarkus Dev Services handle it automatically.
+
+2. Run the Quarkus Backend
+   Navigate to the backend project root and launch Quarkus in live-coding development mode:
+
+Bash
 ./mvnw quarkus:dev
-```
+The backend API will start on http://localhost:8080.
 
-> **_NOTE:_**  Quarkus now ships with a Dev UI, which is available in dev mode only at <http://localhost:8080/q/dev/>.
+Flyway will automatically run database migrations on startup.
 
-## Packaging and running the application
+3. Run the React Frontend
+   Navigate to your frontend directory, install dependencies, and start the development server:
 
-The application can be packaged using:
+Bash
+npm install
+npm run dev
+The frontend will typically run on http://localhost:5173.
 
-```shell script
-./mvnw package
-```
+📂 Project Structure
+Plaintext
+invoice-engine/
+├── src/main/java/com/alfaveto/
+│   ├── client/         # AADE myDATA REST Client interfaces
+│   ├── model/          # Hibernate Panache Entities & DTOs
+│   ├── resource/       # JAX-RS REST Endpoints (Auth, Invoices)
+│   └── service/        # Business logic & external API orchestration
+├── src/main/resources/
+│   ├── db/migration/   # Flyway SQL migration scripts
+│   └── application.properties # Quarkus configuration & security keys
+└── pom.xml             # Maven configuration
+🔐 Configuration Highlights (application.properties)
+Make sure your local environment variables or property files configure the database and AADE integration correctly:
 
-It produces the `quarkus-run.jar` file in the `target/quarkus-app/` directory.
-Be aware that it’s not an _über-jar_ as the dependencies are copied into the `target/quarkus-app/lib/` directory.
+Properties
+# Datasource
+quarkus.datasource.db-kind=postgresql
+quarkus.datasource.username=quarkus
+quarkus.datasource.password=quarkus
 
-The application is now runnable using `java -jar target/quarkus-app/quarkus-run.jar`.
+# SmallRye JWT Config
+quarkus.smallrye-jwt.enabled=true
 
-If you want to build an _über-jar_, execute the following command:
+The backend API will start on http://localhost:8080.
 
-```shell script
-./mvnw package -Dquarkus.package.jar.type=uber-jar
-```
+Quarkus Dev Services will automatically spin up a PostgreSQL container, and Flyway will execute database migrations on startup.
 
-The application, packaged as an _über-jar_, is now runnable using `java -jar target/*-runner.jar`.
+📂 Project Structure
+Plaintext
+invoice-engine/
+├── src/main/java/com/alfaveto/
+│   ├── client/         # AADE myDATA REST Client interfaces
+│   ├── model/          # Hibernate Panache Entities & DTOs
+│   ├── resource/       # JAX-RS REST Endpoints (Auth, Invoices)
+│   └── service/        # Business logic & external API orchestration
+├── src/main/resources/
+│   ├── db/migration/   # Flyway SQL migration scripts
+│   └── application.properties # Quarkus configuration & security keys
+└── pom.xml             # Maven configuration
 
-## Creating a native executable
+🔐 Configuration Highlights (application.properties)
+Ensure your environment properties properly configure the database and security parameters:
 
-You can create a native executable using:
+Properties
+# Datasource
+quarkus.datasource.db-kind=postgresql
+quarkus.datasource.username=quarkus
+quarkus.datasource.password=quarkus
 
-```shell script
-./mvnw package -Dnative
-```
-
-Or, if you don't have GraalVM installed, you can run the native executable build in a container using:
-
-```shell script
-./mvnw package -Dnative -Dquarkus.native.container-build=true
-```
-
-You can then execute your native executable with: `./target/invoice-engine-1.0.0-SNAPSHOT-runner`
-
-If you want to learn more about building native executables, please consult <https://quarkus.io/guides/maven-tooling>.
-
-## Related Guides
-
-- Flyway ([guide](https://quarkus.io/guides/flyway)): Handle your database schema migrations
-- SmallRye Fault Tolerance ([guide](https://quarkus.io/guides/smallrye-fault-tolerance)): Build fault-tolerant network services
-- Hibernate ORM with Panache ([guide](https://quarkus.io/guides/hibernate-orm-panache)): Simplified JPA/Hibernate data access layer with active record and repository patterns
-
-## Provided Code
-
-### Hibernate ORM
-
-Create your first JPA entity
-
-[Related guide section...](https://quarkus.io/guides/hibernate-orm)
-
-
-[Related Hibernate with Panache section...](https://quarkus.io/guides/hibernate-orm-panache)
-
+# SmallRye JWT Config
+quarkus.smallrye-jwt.enabled=true
